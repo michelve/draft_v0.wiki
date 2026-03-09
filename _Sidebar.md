@@ -19,6 +19,10 @@
 * [Prompts Reference](Prompts-Reference)
 * [Instructions & Rules](Instructions-and-Rules)
 
+## UI Components
+
+* [shadcn/ui](Shadcn-UI)
+
 ## Figma & Design
 
 * [Figma Integration](Figma-Integration)

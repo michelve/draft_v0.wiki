@@ -19,7 +19,7 @@ When you make a request, the AI matches it to the appropriate skill(s) and loads
 | **react** | Components, hooks, Suspense, loading states | React 19 patterns: no `forwardRef`, no `React.FC`, named exports, lazy + Suspense for code splitting |
 | **react-best-practices** | Performance optimization, bundle size, rendering | Vercel engineering guidelines — avoid unnecessary re-renders, colocate data fetching, split bundles |
 | **tailwindcss** | Styling, responsive design, dark mode, themes | Tailwind v4 CSS-first config, `cn()` and `cva()` usage, mobile-first responsive breakpoints |
-| **shadcn-ui** | UI components, installing components, customizing | Install via CLI only, never modify `ui/` files, use wrapper components for customization |
+| **shadcn** | UI components, installing, customizing, MCP server | Install via CLI only, never modify `ui/` files, wrapper components for customization, pre-configured MCP for AI-assisted component discovery — see [shadcn/ui](Shadcn-UI) |
 | **web-design-guidelines** | "Review my UI", "check accessibility", design audit | Web Interface Guidelines compliance — accessibility, semantic HTML, WCAG standards |
 
 ### react
