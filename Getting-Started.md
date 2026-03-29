@@ -4,12 +4,12 @@ Set up Draft v0 and start building in under 5 minutes.
 
 ## Prerequisites
 
-| Tool | Version | Install |
-| --- | --- | --- |
-| **Node.js** | 20+ | [nodejs.org](https://nodejs.org) |
-| **pnpm** | 9+ | `npm install -g pnpm` |
-| **Git** | 2.40+ | [git-scm.com](https://git-scm.com) |
-| **VS Code** | Latest | [code.visualstudio.com](https://code.visualstudio.com) |
+| Tool        | Version | Install                                                |
+| ----------- | ------- | ------------------------------------------------------ |
+| **Node.js** | 20+     | [nodejs.org](https://nodejs.org)                       |
+| **pnpm**    | 9+      | `npm install -g pnpm`                                  |
+| **Git**     | 2.40+   | [git-scm.com](https://git-scm.com)                     |
+| **VS Code** | Latest  | [code.visualstudio.com](https://code.visualstudio.com) |
 
 ## Installation
 
@@ -36,10 +36,10 @@ pnpm dev
 
 This starts two servers concurrently:
 
-| Server | URL | Purpose |
-| --- | --- | --- |
-| **Vite** | `http://localhost:5173` | React frontend (SPA) |
-| **Express** | `http://localhost:3001` | API backend |
+| Server      | URL                     | Purpose              |
+| ----------- | ----------------------- | -------------------- |
+| **Vite**    | `http://localhost:5173` | React frontend (SPA) |
+| **Express** | `http://localhost:3001` | API backend          |
 
 API requests from the frontend are automatically proxied — `/api/*` routes are forwarded from Vite to Express.
 
@@ -64,46 +64,54 @@ See [Figma Integration](Figma-Integration) for how to set up the Figma-to-code p
 
 Open the project in VS Code. Accept the prompt to **install recommended extensions**. These provide:
 
-- **Tailwind CSS IntelliSense** — Class autocomplete and hover previews
 - **Prisma** — Schema syntax highlighting and formatting
 - **Biome** — Fast linting and formatting
 - **ESLint + Prettier** — Additional code quality checks
 
-The workspace is pre-configured with editor settings: 4-space indentation, format-on-save, and Tailwind class sorting.
+The workspace is pre-configured with editor settings: 4-space indentation and format-on-save.
 
 ## Available Commands
 
 ### Development
 
-| Command | Purpose |
-| --- | --- |
-| `pnpm dev` | Start Vite + Express dev servers |
-| `pnpm build` | TypeScript check + Vite production build |
-| `pnpm typecheck` | Run `tsc --noEmit` on both configs |
+| Command          | Purpose                                  |
+| ---------------- | ---------------------------------------- |
+| `pnpm dev`       | Start Vite + Express dev servers         |
+| `pnpm build`     | TypeScript check + Vite production build |
+| `pnpm typecheck` | Run `tsc --noEmit` on both configs       |
 
 ### Code Quality
 
-| Command | Purpose |
-| --- | --- |
-| `pnpm lint` | ESLint check |
+| Command            | Purpose                   |
+| ------------------ | ------------------------- |
+| `pnpm lint`        | ESLint check              |
 | `pnpm biome:check` | Biome lint + format check |
-| `pnpm format` | Prettier format |
+| `pnpm format`      | Prettier format           |
 
 ### Testing
 
-| Command | Purpose |
-| --- | --- |
-| `pnpm test` | Vitest unit tests |
-| `pnpm test:e2e` | Playwright end-to-end tests |
+| Command            | Purpose                        |
+| ------------------ | ------------------------------ |
+| `pnpm test`        | Vitest unit tests              |
+| `pnpm test:e2e`    | Playwright end-to-end tests    |
 | `pnpm test:e2e:ui` | Playwright with interactive UI |
+
+### Design Tokens
+
+| Command                | Purpose                                 |
+| ---------------------- | --------------------------------------- |
+| `pnpm tokens:build`    | Build DSAi tokens to CSS/SCSS/JS/TS     |
+| `pnpm tokens:watch`    | Watch token files and rebuild on change |
+| `pnpm tokens:validate` | Validate token collections              |
+| `pnpm figma:sync`      | Sync tokens from Figma                  |
 
 ### Database
 
-| Command | Purpose |
-| --- | --- |
-| `pnpm db:push` | Push schema changes to SQLite |
-| `pnpm db:generate` | Regenerate Prisma client |
-| `pnpm db:studio` | Open Prisma Studio (visual DB) |
+| Command            | Purpose                        |
+| ------------------ | ------------------------------ |
+| `pnpm db:push`     | Push schema changes to SQLite  |
+| `pnpm db:generate` | Regenerate Prisma client       |
+| `pnpm db:studio`   | Open Prisma Studio (visual DB) |
 
 ## Quality Gates
 

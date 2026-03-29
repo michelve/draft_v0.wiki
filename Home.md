@@ -12,6 +12,7 @@ git clone https://github.com/michelve/draft_v0.git
 cd draft_v0
 pnpm install && cp .env.example .env
 pnpm db:push
+pnpm tokens:build
 pnpm dev
 ```
 
@@ -21,14 +22,14 @@ Frontend: `http://localhost:5173` · API: `http://localhost:3001`
 
 ## What's Inside
 
-| Section | Pages |
-| --- | --- |
-| **Getting started** | [Getting Started](Getting-Started) · [Tech Stack](Tech-Stack) · [Why Draft v0](Why-Draft-v0) |
-| **Architecture** | [Project Structure](Project-Structure) · [Architecture Decisions](Architecture-Decisions) |
-| **AI Workflow** | [AI Overview](AI-Overview) · [Skills](Skills-Reference) · [Agents](Agents-Reference) · [Prompts](Prompts-Reference) · [Instructions & Rules](Instructions-and-Rules) |
-| **UI Components** | [shadcn/ui](Shadcn-UI) — installing components, MCP server, styling rules, common patterns |
-| **Figma & Design** | [Figma Integration](Figma-Integration) · [Figma Tokens](Figma-Tokens) · [Figma Code Connect](Figma-Code-Connect) |
-| **Workflows** | [Tasks Workflow](Tasks-Workflow) · [Contributing](Contributing) |
+| Section             | Pages                                                                                                                                                                |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Getting started** | [Getting Started](Getting-Started) · [Tech Stack](Tech-Stack) · [Why Draft v0](Why-Draft-v0)                                                                         |
+| **Architecture**    | [Project Structure](Project-Structure) · [Architecture Decisions](Architecture-Decisions)                                                                            |
+| **AI Workflow**     | [AI Overview](AI-Overview) · [Skills](Skills-Reference) · [Agents](Agents-Reference) · [Prompts](Prompts-Reference) · [Instructions & Rules](Instructions-and-Rules) |
+| **Design System**   | [DSAi Design System](DSAi-Design-System) — token pipeline, Bootstrap integration, component approach, dark mode                                                      |
+| **Figma & Design**  | [Figma Integration](Figma-Integration) · [Figma Tokens](Figma-Tokens) · [Figma Code Connect](Figma-Code-Connect)                                                     |
+| **Workflows**       | [Tasks Workflow](Tasks-Workflow) · [Contributing](Contributing)                                                                                                      |
 
 ---
 
@@ -36,26 +37,27 @@ Frontend: `http://localhost:5173` · API: `http://localhost:3001`
 
 Traditional scaffolds give you a tech stack and leave you on your own. Draft v0 gives you a **complete development system** that works the same way as an experienced engineer on your team:
 
-- **17 skills** — AI domain knowledge for every layer of the stack (React 19, TanStack, Express, Prisma, Tailwind v4, Figma)
+- **17 skills** — AI domain knowledge for every layer of the stack (React 19, TanStack, Express, Prisma, DSAi, Figma)
 - **8 agents** — Autonomous workers that fix TypeScript errors, review code, plan refactors, and research solutions
 - **12 prompt templates** — One-click workflows: build a page, implement a Figma design, commit, create a PR
 - **File-based task management** — AI-created and AI-verified tasks in `.tasks/`, version-controlled alongside code
-- **13 Architecture Decision Records** — The captured "why" behind every major technical choice
+- **14 Architecture Decision Records** — The captured "why" behind every major technical choice
 - **Figma-to-code pipeline** — Translate designs to production React components with 1:1 visual fidelity
 
 ---
 
 ## Tech Stack at a Glance
 
-| Layer | Technology |
-| --- | --- |
-| Frontend | React 19, TypeScript, TanStack Router + Query, Tailwind CSS v4, shadcn/ui |
-| Backend | Node.js, Express, TypeScript |
-| Database | Prisma ORM (SQLite default) |
-| Build | Vite 6, TypeScript strict mode |
-| Testing | Vitest (unit), Playwright (e2e) |
-| Quality | Biome, ESLint, Prettier |
-| Design | Figma MCP servers, Figma Code Connect |
+| Layer         | Technology                                    |
+| ------------- | --------------------------------------------- |
+| Frontend      | React 19, TypeScript, TanStack Router + Query |
+| Design System | DSAi design tokens + Bootstrap 5.3            |
+| Backend       | Node.js, Express, TypeScript                  |
+| Database      | Prisma ORM (SQLite default)                   |
+| Build         | Vite 6, TypeScript strict mode                |
+| Testing       | Vitest (unit), Playwright (e2e)               |
+| Quality       | Biome, ESLint                                 |
+| Design        | Figma MCP servers, Figma Code Connect         |
 
 → [Full Tech Stack Details](Tech-Stack) · [Architecture Decisions](Architecture-Decisions)
 
@@ -71,43 +73,34 @@ Traditional scaffolds give you a tech stack and leave you on your own. Draft v0 
 
 **Looking for a specific skill or agent?** → [Skills Reference](Skills-Reference) · [Agents Reference](Agents-Reference) · [Prompts Reference](Prompts-Reference)
 
-**Working with UI components?** → [shadcn/ui](Shadcn-UI)
+**Working with design tokens or components?** → [DSAi Design System](DSAi-Design-System)
 
 ---
 
-## shadcn MCP Server
+## DSAi Design System
 
-The shadcn MCP server is **pre-configured** in this project. It gives your AI assistant live access to your installed components, project config, and component documentation — without leaving the editor.
-
-### Using It in Copilot Chat
-
-Just describe what you need:
-
-| What you say | What happens |
-| --- | --- |
-| `"add a data table with sorting"` | Skill checks installed components, installs the right one, generates usage code |
-| `"show me how to use Combobox"` | Fetches live docs + examples from the shadcn registry |
-| `"add a login form"` | Searches registry, installs components, wires React Hook Form + Zod |
-| `"update my button component"` | Runs `--dry-run` + `--diff`, merges upstream changes safely |
+The project uses the **DSAi design system** — a token-driven approach built on **Bootstrap 5.3**. Design tokens are defined as structured JSON collections, synced from Figma, and built into CSS custom properties, SCSS variables, and JS/TS constants.
 
 ### Key Commands
 
 ```bash
-# Install a component
-pnpm dlx shadcn@latest add button
+# Build design tokens (CSS, SCSS, JS, TS, JSON outputs)
+pnpm tokens:build
 
-# Preview before installing
-pnpm dlx shadcn@latest add button --dry-run
+# Watch mode — rebuild on token changes
+pnpm tokens:watch
 
-# Search the registry
-pnpm dlx shadcn@latest search table
+# Sync tokens from Figma
+pnpm figma:sync
 
-# Get component docs
-pnpm dlx shadcn@latest docs dialog
-
-# Check installed components and config
-pnpm dlx shadcn@latest info
+# Validate token JSON files
+pnpm tokens:validate
 ```
 
-→ [Full shadcn/ui Guide](Shadcn-UI)
+### Token Pipeline
 
+```text
+Figma → pnpm figma:sync → src/collections/ (JSON) → pnpm tokens:build → src/generated/ (CSS/SCSS/JS/TS/JSON)
+```
+
+→ [Full DSAi Design System Guide](DSAi-Design-System)

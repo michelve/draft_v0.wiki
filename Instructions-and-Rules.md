@@ -14,18 +14,18 @@ Instructions are Markdown files with `applyTo` frontmatter that tell the AI whic
 
 These apply to all files (`applyTo: "**"`):
 
-| File | Purpose |
-| --- | --- |
-| `copilot-instructions.md` | Engineering philosophy, code standards, naming conventions, React 19 rules |
-| `orchestrator.instructions.md` | Master routing framework — which skill/agent to use for which task |
-| `adr.instructions.md` | When and how to write Architecture Decision Records |
-| `codacy.instructions.md` | Automated Codacy CLI analysis after every file edit |
+| File                           | Purpose                                                                    |
+| ------------------------------ | -------------------------------------------------------------------------- |
+| `copilot-instructions.md`      | Engineering philosophy, code standards, naming conventions, React 19 rules |
+| `orchestrator.instructions.md` | Master routing framework — which skill/agent to use for which task         |
+| `adr.instructions.md`          | When and how to write Architecture Decision Records                        |
+| `codacy.instructions.md`       | Automated Codacy CLI analysis after every file edit                        |
 
 ### Scoped Instructions
 
-| File | Applies To | Purpose |
-| --- | --- | --- |
-| `types-and-utils.instructions.md` | `src/**` | TypeScript type conventions, utility function patterns, path aliases |
+| File                              | Applies To | Purpose                                                              |
+| --------------------------------- | ---------- | -------------------------------------------------------------------- |
+| `types-and-utils.instructions.md` | `src/**`   | TypeScript type conventions, utility function patterns, path aliases |
 
 ### What Instructions Contain
 
@@ -59,15 +59,13 @@ Rules in `.claude/rules/` are always active and enforce project conventions at t
 
 ### Rule Files
 
-| Rule | What It Enforces |
-| --- | --- |
-| `react.md` | React 19 patterns, TanStack Router/Query, named exports, no `forwardRef` |
-| `express-api.md` | API response format, HTTP status codes, error handling, never expose internals |
-| `prisma.md` | Prisma Client API only (no raw SQL), P2002/P2025 error handling, singleton client |
-| `tailwind.md` | Tailwind v4 CSS-first, utility classes, `cn()`, no inline `style={}` |
-| `shadcn-ui.md` | Install via CLI only, never modify `ui/` files, wrapper components for customization |
+| Rule                 | What It Enforces                                                                      |
+| -------------------- | ------------------------------------------------------------------------------------- |
+| `react.md`           | React 19 patterns, TanStack Router/Query, named exports, no `forwardRef`              |
+| `express-api.md`     | API response format, HTTP status codes, error handling, never expose internals        |
+| `prisma.md`          | Prisma Client API only (no raw SQL), P2002/P2025 error handling, singleton client     |
 | `state-and-forms.md` | TanStack Query for server state, Zustand for client-only state, React Hook Form + Zod |
-| `codacy.md` | Run Codacy CLI analysis after every file edit, run Trivy after dependency changes |
+| `codacy.md`          | Run Codacy CLI analysis after every file edit, run Trivy after dependency changes     |
 
 ### The Codacy Rule
 
@@ -83,20 +81,19 @@ If the Codacy CLI is not installed, the AI will ask: "Codacy CLI is not installe
 
 The orchestrator instruction defines hard rules — things the AI must never do:
 
-| Never | Instead |
-| --- | --- |
-| `useState` + `useEffect` for server data | `useQuery()` / `useMutation()` from TanStack Query |
-| Modify files in `src/client/components/ui/` | Create a wrapper in `src/client/components/` |
-| Edit `routeTree.gen.ts` | Add/modify route files — tree auto-regenerates |
-| Use `tsc -b` in build scripts | Use `tsc --noEmit` — Vite handles bundling |
-| Expose Prisma/internal errors to API clients | Log server-side, return generic error to client |
-| Use raw SQL queries | Prisma Client API |
-| Use `React.FC`, `forwardRef`, `propTypes` | Regular function components, `ref` as prop |
-| Use `default export` | Named exports only |
-| Use inline `style={}` for Tailwind-supported styles | Tailwind utility classes |
-| Create `.js` files in `src/` | TypeScript only (`.ts` / `.tsx`) |
-| Use `any` type | Proper types — `any` only with justification comment |
-| Early-return loading spinners | `LoadingOverlay` / `SuspenseLoader` components |
+| Never                                                 | Instead                                              |
+| ----------------------------------------------------- | ---------------------------------------------------- |
+| `useState` + `useEffect` for server data              | `useQuery()` / `useMutation()` from TanStack Query   |
+| Edit `routeTree.gen.ts`                               | Add/modify route files — tree auto-regenerates       |
+| Use `tsc -b` in build scripts                         | Use `tsc --noEmit` — Vite handles bundling           |
+| Expose Prisma/internal errors to API clients          | Log server-side, return generic error to client      |
+| Use raw SQL queries                                   | Prisma Client API                                    |
+| Use `React.FC`, `forwardRef`, `propTypes`             | Regular function components, `ref` as prop           |
+| Use `default export`                                  | Named exports only                                   |
+| Use inline `style={}` when a Bootstrap utility exists | Bootstrap utility classes                            |
+| Create `.js` files in `src/`                          | TypeScript only (`.ts` / `.tsx`)                     |
+| Use `any` type                                        | Proper types — `any` only with justification comment |
+| Early-return loading spinners                         | `LoadingOverlay` / `SuspenseLoader` components       |
 
 ## Customizing Instructions and Rules
 

@@ -4,13 +4,13 @@ Draft v0 is for teams where designers and engineers work in the same tools. If y
 
 ## The Problem It Solves
 
-| Old Workflow | Draft v0 Workflow |
-| --- | --- |
-| Designer exports specs from Figma | Designer shares a Figma link |
-| Developer interprets the specs by hand | AI reads design tokens and component properties from Figma directly |
-| Code diverges from design over time | Code Connect keeps components linked to their Figma counterparts |
-| Inconsistent implementation per developer | Project skills enforce the same patterns every time |
-| Manual inspection in Figma Dev Mode | Dev Mode shows your actual React code for each component |
+| Old Workflow                              | Draft v0 Workflow                                                   |
+| ----------------------------------------- | ------------------------------------------------------------------- |
+| Designer exports specs from Figma         | Designer shares a Figma link                                        |
+| Developer interprets the specs by hand    | AI reads design tokens and component properties from Figma directly |
+| Code diverges from design over time       | Code Connect keeps components linked to their Figma counterparts    |
+| Inconsistent implementation per developer | Project skills enforce the same patterns every time                 |
+| Manual inspection in Figma Dev Mode       | Dev Mode shows your actual React code for each component            |
 
 ## You Do Not Need to Know the Code
 
@@ -21,7 +21,7 @@ Designer shares Figma frame URL
     ↓
 AI fetches layout, tokens, component properties from Figma
     ↓
-AI generates a React component using Tailwind CSS + shadcn/ui
+AI generates a React component using Bootstrap 5.3 + DSAi design tokens
     ↓
 Result: A component that matches the design, follows project conventions, and passes quality checks
 ```
@@ -46,26 +46,25 @@ Connects to Figma via an MCP server and reads:
 Translates what it receives into:
 
 - React 19 components with named exports
-- Tailwind CSS utility classes from your theme
-- shadcn/ui components where applicable
-- Project conventions (`cn()` for class merging, path aliases, loading patterns)
+- Bootstrap 5.3 utility classes from your theme
+- Custom components using `--dsai-*` CSS variables where applicable
+- Project conventions (path aliases, loading patterns)
 
 ### figma-to-code prompt
 
-One command that chains both skills automatically. Past a Figma URL and get production code.
+One command that chains both skills automatically. Paste a Figma URL and get production code.
 
 ## Design Tokens Stay in Sync
 
-Your Figma color palette maps to CSS variables in `src/client/index.css`. When the theme changes in Figma, update the CSS variables and every component updates automatically.
+Your Figma design tokens sync to structured JSON collections in `src/collections/`, which are built into CSS custom properties (`--dsai-*`) and Bootstrap theme variables. When tokens change in Figma, run `pnpm figma:sync` and `pnpm tokens:build` — every component updates automatically.
 
-| Figma Token | CSS Variable | Tailwind Class |
-| --- | --- | --- |
-| Background | `--background` | `bg-background` |
-| Foreground / Text | `--foreground` | `text-foreground` |
-| Primary | `--primary` | `bg-primary` |
-| Muted | `--muted` | `bg-muted` |
-| Border | `--border` | `border-border` |
-| Radius | `--radius` | `rounded-md` |
+| Token Source                         | CSS Variable              | Bootstrap Integration                                    |
+| ------------------------------------ | ------------------------- | -------------------------------------------------------- |
+| `color/semantic.json` → primary      | `--dsai-color-primary`    | `$primary` → `btn-primary`, `bg-primary`, `text-primary` |
+| `color/semantic.json` → danger       | `--dsai-color-danger`     | `$danger` → `btn-danger`, `bg-danger`                    |
+| `typography/base.json` → font-family | `--dsai-font-family-base` | `$font-family-base`                                      |
+| `border/radius.json` → md            | `--dsai-border-radius-md` | `$border-radius` → `rounded`                             |
+| `spacing/` → scale                   | `--dsai-spacing-*`        | `$spacer` → `p-*`, `m-*`, `gap-*`                        |
 
 See [Figma Tokens](Figma-Tokens) for the full mapping.
 
@@ -73,28 +72,29 @@ See [Figma Tokens](Figma-Tokens) for the full mapping.
 
 With Figma Code Connect set up, clicking a component in Figma Dev Mode shows the exact React code your team uses — not a generated approximation. See [Figma Code Connect](Figma-Code-Connect) for how to configure it.
 
-## Component Library Built In
+## Component Library
 
-shadcn/ui provides a production-quality component library that Figma designs map to naturally:
+Components are built with Bootstrap 5.3 classes and follow the DSAi design token system. Common UI patterns map to Bootstrap components:
 
-| Figma Pattern | Component |
-| --- | --- |
-| Button | `Button` (variant: default, outline, secondary, destructive, ghost) |
-| Input field | `Input` |
-| Card / Surface | `Card` |
-| Modal / Overlay | `Dialog` |
-| Dropdown menu | `DropdownMenu` |
-| Navigation tabs | `Tabs` |
-| Data table | `Table` |
-| Toast / Notification | `Sonner` |
+| Figma Pattern        | Implementation                  | Bootstrap Classes                            |
+| -------------------- | ------------------------------- | -------------------------------------------- |
+| Button               | `Button` component (FSM-based)  | `btn`, `btn-primary`, `btn-sm`, etc.         |
+| Input field          | Native `<input>` with Bootstrap | `form-control`, `form-label`                 |
+| Card / Surface       | Bootstrap Card                  | `card`, `card-body`, `card-header`           |
+| Modal / Overlay      | Bootstrap Modal                 | `modal`, `modal-dialog`, `modal-content`     |
+| Dropdown menu        | Bootstrap Dropdown              | `dropdown`, `dropdown-menu`, `dropdown-item` |
+| Navigation tabs      | Bootstrap Nav                   | `nav`, `nav-tabs`, `nav-link`                |
+| Data table           | Bootstrap Table                 | `table`, `table-striped`, `table-hover`      |
+| Toast / Notification | Bootstrap Toast                 | `toast`, `toast-header`, `toast-body`        |
+| Accordion            | Bootstrap Accordion             | `accordion`, `accordion-item`                |
 
-Components are installed via CLI and live in `src/client/components/ui/`. They follow your theme automatically.
+Components live in `src/client/components/ui/` and follow your DSAi theme automatically.
 
 ## What Designers Can Do Directly
 
 You do not need a developer to:
 
-- Request new shadcn/ui components — ask the AI: `"Add a date picker"`
+- Request new UI components — ask the AI: `"Add a date picker"`
 - Implement a Figma frame — share the URL, ask: `"Implement this design"`
 - Review generated code — ask the AI: `"Does this match the Figma design?"`
 - Check accessibility — invoke the `web-design-guidelines` skill: `"Review my UI for accessibility"`
@@ -105,7 +105,7 @@ You do not need a developer to:
 1. **Use Auto Layout** in Figma — it maps cleanly to Flexbox/Grid
 2. **Name your layers** — Meaningful names produce readable component code
 3. **Define components** — Figma components with variants map to React component props
-4. **Use design tokens** — If your Figma file uses shared styles, they carry over to code
+4. **Use design tokens** — If your Figma file uses shared styles, they sync to `src/collections/` and carry over to code
 5. **Annotate interactions** — Add notes for hover states, focus, or animation so the AI includes them
 
 ## Getting Started for Designers

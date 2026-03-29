@@ -72,13 +72,13 @@ A good PR description includes:
 
 Every PR must pass all quality gates before merge:
 
-| Gate | Command | Checks |
-| --- | --- | --- |
-| TypeScript | `pnpm typecheck` | Zero type errors across client + server configs |
-| Biome | `pnpm biome:check` | Lint + format for all non-shadcn files |
-| ESLint | `pnpm lint` | Additional rules Biome does not cover |
-| Build | `pnpm build` | Clean Vite production build |
-| E2E | `pnpm test:e2e` | Playwright end-to-end tests (runs in CI) |
+| Gate       | Command            | Checks                                          |
+| ---------- | ------------------ | ----------------------------------------------- |
+| TypeScript | `pnpm typecheck`   | Zero type errors across client + server configs |
+| Biome      | `pnpm biome:check` | Lint + format check                             |
+| ESLint     | `pnpm lint`        | Additional rules Biome does not cover           |
+| Build      | `pnpm build`       | Clean Vite production build                     |
+| E2E        | `pnpm test:e2e`    | Playwright end-to-end tests (runs in CI)        |
 
 ### CI
 
@@ -97,7 +97,7 @@ Write one for:
 - Changing an existing convention or workflow
 - Making a trade-off that future engineers will question
 
-**Do not** write one for: bug fixes, small refactors, cosmetic changes, adding pages following existing patterns, or installing a shadcn/ui component.
+**Do not** write one for: bug fixes, small refactors, cosmetic changes, or adding pages following existing patterns.
 
 ### How to Write an ADR
 
@@ -122,7 +122,7 @@ All code must follow the project standards defined in the instructions and rules
 - Max 300 lines per component, max 5 nesting levels
 - `useQuery()` / `useMutation()` for server data — never `useState` + `useEffect`
 - Prisma Client API — never raw SQL
-- Never modify files in `src/client/components/ui/`
+- Use DSAi design tokens and Bootstrap utility classes for styling
 
 See [Instructions & Rules](Instructions-and-Rules) for the complete list of enforced conventions and anti-patterns.
 

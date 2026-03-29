@@ -14,13 +14,11 @@ When you make a request, the AI matches it to the appropriate skill(s) and loads
 
 ## Frontend Skills
 
-| Skill | Triggers On | What It Provides |
-| --- | --- | --- |
-| **react** | Components, hooks, Suspense, loading states | React 19 patterns: no `forwardRef`, no `React.FC`, named exports, lazy + Suspense for code splitting |
-| **react-best-practices** | Performance optimization, bundle size, rendering | Vercel engineering guidelines — avoid unnecessary re-renders, colocate data fetching, split bundles |
-| **tailwindcss** | Styling, responsive design, dark mode, themes | Tailwind v4 CSS-first config, `cn()` and `cva()` usage, mobile-first responsive breakpoints |
-| **shadcn** | UI components, installing, customizing, MCP server | Install via CLI only, never modify `ui/` files, wrapper components for customization, pre-configured MCP for AI-assisted component discovery — see [shadcn/ui](Shadcn-UI) |
-| **web-design-guidelines** | "Review my UI", "check accessibility", design audit | Web Interface Guidelines compliance — accessibility, semantic HTML, WCAG standards |
+| Skill                     | Triggers On                                         | What It Provides                                                                                     |
+| ------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **react**                 | Components, hooks, Suspense, loading states         | React 19 patterns: no `forwardRef`, no `React.FC`, named exports, lazy + Suspense for code splitting |
+| **react-best-practices**  | Performance optimization, bundle size, rendering    | Vercel engineering guidelines — avoid unnecessary re-renders, colocate data fetching, split bundles  |
+| **web-design-guidelines** | "Review my UI", "check accessibility", design audit | Web Interface Guidelines compliance — accessibility, semantic HTML, WCAG standards                   |
 
 ### react
 
@@ -32,23 +30,13 @@ Anti-patterns the skill explicitly prevents:
 - `default export` from component files — named exports only
 - `useState` + `useEffect` for server data — use `useQuery()`
 
-### tailwindcss
-
-Key conventions enforced:
-
-- Use `cn()` from `@/lib/utils` for conditional class merging
-- Use `cva()` for variant-based component systems
-- Never use inline `style={}` when a Tailwind utility exists
-- Mobile-first: `sm:`, `md:`, `lg:`, `xl:` breakpoints
-- Dark mode via class: `dark:bg-zinc-950`
-
 ## Backend Skills
 
-| Skill | Triggers On | What It Provides |
-| --- | --- | --- |
-| **nodejs** | Express routes, middleware, async patterns | Async/await with try/catch, layered architecture, configuration management |
-| **prisma** | Database queries, schema design, migrations | Prisma Client API, P2002/P2025 error handling, repository pattern, transactions |
-| **route-tester** | API testing, integration tests, authentication | HTTP route testing patterns with JWT cookie auth, test structure, assertions |
+| Skill            | Triggers On                                    | What It Provides                                                                |
+| ---------------- | ---------------------------------------------- | ------------------------------------------------------------------------------- |
+| **nodejs**       | Express routes, middleware, async patterns     | Async/await with try/catch, layered architecture, configuration management      |
+| **prisma**       | Database queries, schema design, migrations    | Prisma Client API, P2002/P2025 error handling, repository pattern, transactions |
+| **route-tester** | API testing, integration tests, authentication | HTTP route testing patterns with JWT cookie auth, test structure, assertions    |
 
 ### prisma
 
@@ -62,13 +50,13 @@ Key conventions enforced:
 
 ## Workflow Skills
 
-| Skill | Triggers On | What It Provides |
-| --- | --- | --- |
-| **create-tasks** | "create tasks", "break this down", feature planning | Example Mapping methodology, INVEST validation, task template filling |
-| **task-check** | `/check <id> <path>`, verifying completion | Reads acceptance criteria, checks each Given-When-Then, returns PASS/FAIL/NEED\_INFO |
-| **writing-tests** | "add tests", test naming, assertions, edge cases | BugMagnet-based edge case checklists, naming conventions, assertion best practices |
-| **playwright-skill** | "test this page", "automate browser", e2e testing | Auto-detects dev servers, TypeScript `@playwright/test`, writes to `e2e/`, uses `pnpm test:e2e` |
-| **automatic-code-review** | After code changes | Semantic review using project-specific rules, flags deviations from conventions |
+| Skill                     | Triggers On                                         | What It Provides                                                                                |
+| ------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| **create-tasks**          | "create tasks", "break this down", feature planning | Example Mapping methodology, INVEST validation, task template filling                           |
+| **task-check**            | `/check <id> <path>`, verifying completion          | Reads acceptance criteria, checks each Given-When-Then, returns PASS/FAIL/NEED_INFO             |
+| **writing-tests**         | "add tests", test naming, assertions, edge cases    | BugMagnet-based edge case checklists, naming conventions, assertion best practices              |
+| **playwright-skill**      | "test this page", "automate browser", e2e testing   | Auto-detects dev servers, TypeScript `@playwright/test`, writes to `e2e/`, uses `pnpm test:e2e` |
+| **automatic-code-review** | After code changes                                  | Semantic review using project-specific rules, flags deviations from conventions                 |
 
 ### playwright-skill — Project Conventions
 
@@ -82,16 +70,16 @@ When writing Playwright tests for this project:
 
 ## Design Skills
 
-| Skill | Triggers On | What It Provides |
-| --- | --- | --- |
-| **figma** | Figma URLs, "get design context", MCP setup | Fetches layout, tokens, component properties, screenshots via Figma MCP server |
-| **figma-implement-design** | "implement this design", Figma node to code | Translates Figma nodes to React components, maps tokens to Tailwind classes |
-| **miro-mcp** | Miro boards, diagrams, collaboration docs | Creates diagrams, tables, documents on Miro boards; reads existing board content |
+| Skill                      | Triggers On                                 | What It Provides                                                                 |
+| -------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------- |
+| **figma**                  | Figma URLs, "get design context", MCP setup | Fetches layout, tokens, component properties, screenshots via Figma MCP server   |
+| **figma-implement-design** | "implement this design", Figma node to code | Translates Figma nodes to React components, maps tokens to Bootstrap classes     |
+| **miro-mcp**               | Miro boards, diagrams, collaboration docs   | Creates diagrams, tables, documents on Miro boards; reads existing board content |
 
 ## Meta Skills
 
-| Skill | Triggers On | What It Provides |
-| --- | --- | --- |
+| Skill             | Triggers On                                             | What It Provides                                                                         |
+| ----------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | **skill-creator** | "create a skill", "improve this skill", skill authoring | Full authoring workflow: draft, test, evaluate, iterate, and optimize skill descriptions |
 
 ## Skill File Location

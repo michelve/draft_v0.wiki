@@ -26,14 +26,36 @@ src/client/
 │   ├── __root.tsx       # Root layout (wraps all pages)
 │   └── index.tsx        # Home page route (/)
 ├── components/
-│   └── ui/              # shadcn/ui components — DO NOT EDIT
+│   └── ui/              # Custom UI components (Button, Typography)
 ├── lib/
-│   ├── utils.ts         # cn() helper for class merging
+│   ├── utils/           # Utility functions
 │   └── query-client.ts  # TanStack Query client config
 ├── hooks/               # Custom React hooks
 ├── main.tsx             # App entry point
-├── index.css            # Tailwind v4 theme (@theme inline)
+├── index.css            # DSAi + Bootstrap import chain
+├── custom.css           # App-specific style overrides
 └── routeTree.gen.ts     # AUTO-GENERATED — never edit
+
+src/collections/             # DSAi design token source (JSON)
+├── color/                   # Color palettes, semantic, neutral, etc.
+├── typography/              # Font sizes, weights, line heights
+├── spacing/                 # Spacing scale
+├── layout/                  # Breakpoints, containers, grid
+├── shadow/                  # Box shadow definitions
+└── border/                  # Border radius and width
+
+src/generated/               # Built token outputs (do not edit)
+├── css/                     # CSS custom properties + Bootstrap theme
+├── scss/                    # SCSS variables
+├── js/                      # CommonJS token module
+├── ts/                      # TypeScript definitions
+└── json/                    # Raw token JSON
+
+src/scss/                    # SCSS source files
+├── dsai-theme-bs.scss       # Bootstrap theme mapping
+├── _variables.scss          # Generated SCSS variables
+├── _variables-dark.scss     # Dark mode variables
+└── _mixins.scss             # Shared mixins
 ```
 
 ### Key Frontend Conventions
@@ -45,11 +67,11 @@ src/client/
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/about")({
-    component: AboutPage,
+  component: AboutPage,
 });
 
 function AboutPage() {
-    return <div className="p-8">About</div>;
+  return <div className="container py-4">About</div>;
 }
 ```
 
@@ -58,7 +80,7 @@ function AboutPage() {
 - `@/*` → `src/client/*` — use for all client-side cross-module imports
 - `@server/*` → `src/server/*` — use for server-side imports
 
-**shadcn/ui rule** — Components in `src/client/components/ui/` must never be modified. Create wrapper components in `src/client/components/` for customization.
+**Styling** — Components use Bootstrap 5.3 utility classes and `--dsai-*` CSS custom properties. Design tokens live in `src/collections/` and are built to `src/generated/` via `pnpm tokens:build`.
 
 **Data fetching** — Always use `useQuery()` / `useMutation()` from TanStack Query. Never use `useState` + `useEffect` for server data.
 

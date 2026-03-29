@@ -48,24 +48,28 @@ Create a file next to your component with a `.figma.tsx` suffix:
 import figma from "@figma/code-connect";
 import { Button } from "@/components/ui/button";
 
-figma.connect(Button, "https://www.figma.com/design/FILE_ID/FileName?node-id=123:456", {
+figma.connect(
+  Button,
+  "https://www.figma.com/design/FILE_ID/FileName?node-id=123:456",
+  {
     props: {
-        label: figma.string("Label"),
-        variant: figma.enum("Variant", {
-            Primary: "default",
-            Secondary: "secondary",
-            Outline: "outline",
-            Ghost: "ghost",
-            Destructive: "destructive",
-        }),
-        disabled: figma.boolean("Disabled"),
+      label: figma.string("Label"),
+      variant: figma.enum("Variant", {
+        Primary: "primary",
+        Secondary: "secondary",
+        Outline: "outline-primary",
+        Danger: "danger",
+        Link: "link",
+      }),
+      disabled: figma.boolean("Disabled"),
     },
     example: ({ label, variant, disabled }) => (
-        <Button variant={variant} disabled={disabled}>
-            {label}
-        </Button>
+      <Button variant={variant} disabled={disabled}>
+        {label}
+      </Button>
     ),
-});
+  },
+);
 ```
 
 ### 3. Publish to Figma
@@ -80,14 +84,14 @@ Figma will now show your React code when a developer inspects the Button compone
 
 ## Available figma Prop Helpers
 
-| Helper | Figma Property Type | Example |
-| --- | --- | --- |
-| `figma.string("Prop")` | Text / string | Labels, placeholder text |
-| `figma.boolean("Prop")` | Boolean toggle | `disabled`, `checked` |
-| `figma.enum("Prop", map)` | Variant / enum | `variant`, `size`, `color` |
-| `figma.children("Slot")` | Nested components | Slot children |
-| `figma.instance("Prop")` | Component instance | Icons, avatars |
-| `figma.nestedProps("Prop", obj)` | Nested variant properties | Complex prop structures |
+| Helper                           | Figma Property Type       | Example                    |
+| -------------------------------- | ------------------------- | -------------------------- |
+| `figma.string("Prop")`           | Text / string             | Labels, placeholder text   |
+| `figma.boolean("Prop")`          | Boolean toggle            | `disabled`, `checked`      |
+| `figma.enum("Prop", map)`        | Variant / enum            | `variant`, `size`, `color` |
+| `figma.children("Slot")`         | Nested components         | Slot children              |
+| `figma.instance("Prop")`         | Component instance        | Icons, avatars             |
+| `figma.nestedProps("Prop", obj)` | Nested variant properties | Complex prop structures    |
 
 ## Example: Card Component
 
@@ -96,24 +100,26 @@ Figma will now show your React code when a developer inspects the Button compone
 import figma from "@figma/code-connect";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-figma.connect(Card, "https://www.figma.com/design/FILE_ID/FileName?node-id=789:012", {
+figma.connect(
+  Card,
+  "https://www.figma.com/design/FILE_ID/FileName?node-id=789:012",
+  {
     props: {
-        title: figma.string("Title"),
-        hasHeader: figma.boolean("Has Header"),
+      title: figma.string("Title"),
+      hasHeader: figma.boolean("Has Header"),
     },
     example: ({ title, hasHeader }) => (
-        <Card>
-            {hasHeader && (
-                <CardHeader>
-                    <CardTitle>{title}</CardTitle>
-                </CardHeader>
-            )}
-            <CardContent>
-                {figma.children("Content")}
-            </CardContent>
-        </Card>
+      <Card>
+        {hasHeader && (
+          <CardHeader>
+            <CardTitle>{title}</CardTitle>
+          </CardHeader>
+        )}
+        <CardContent>{figma.children("Content")}</CardContent>
+      </Card>
     ),
-});
+  },
+);
 ```
 
 ## Using the code-connect-components Skill
@@ -138,7 +144,7 @@ Prioritize:
 
 - **High-frequency components** — Button, Input, Card, Badge, Avatar
 - **Components with variants** — Those with Figma variant properties map cleanly to React props
-- **Design system primitives** — Font tokens, color swatches, spacing scales
+- **Design system primitives** — DSAi tokens (color, typography, spacing)
 
 Skip or defer:
 

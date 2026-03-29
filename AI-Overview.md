@@ -64,7 +64,7 @@ You: Use the figma-to-code prompt with this URL: [Figma link]
     ↓
 figma skill fetches: layout, tokens, component properties, screenshot
     ↓
-figma-implement-design skill generates: React component + Tailwind CSS
+figma-implement-design skill generates: React component + Bootstrap classes + DSAi tokens
     ↓
 Result: Production-ready component that matches the Figma design
 ```
@@ -75,15 +75,14 @@ Result: Production-ready component that matches the Figma design
 
 Rules in `.claude/rules/` are always active — they fire on every response without you needing to invoke them. They enforce project conventions at the code-generation level.
 
-| Rule | What It Enforces |
-| --- | --- |
-| `react` | React 19 patterns, TanStack conventions, named exports |
-| `express-api` | API response format, status codes, error handling |
-| `prisma` | Prisma Client usage, P2002/P2025 handling, no raw SQL |
-| `tailwind` | Tailwind v4 CSS-first, utility classes, `cn()` usage |
-| `shadcn-ui` | No direct modification of `ui/` components |
-| `state-and-forms` | TanStack Query for server state, Zustand for client state |
-| `codacy` | Trigger code quality analysis after every file edit |
+| Rule              | What It Enforces                                                    |
+| ----------------- | ------------------------------------------------------------------- |
+| `react`           | React 19 patterns, TanStack conventions, named exports              |
+| `express-api`     | API response format, status codes, error handling                   |
+| `prisma`          | Prisma Client usage, P2002/P2025 handling, no raw SQL               |
+| `dsai`            | DSAi design system tokens, Bootstrap integration, theme conventions |
+| `state-and-forms` | TanStack Query for server state, Zustand for client state           |
+| `codacy`          | Trigger code quality analysis after every file edit                 |
 
 → [Instructions & Rules](Instructions-and-Rules) for full detail.
 
@@ -115,13 +114,13 @@ Code that follows YOUR project's patterns
 
 ## File Locations
 
-| Type | Location (GitHub Copilot) | Location (Claude) |
-| --- | --- | --- |
-| Skills | `.github/skills/<name>/SKILL.md` | `.claude/skills/<name>/SKILL.md` |
-| Agents | `.github/agents/<name>.agent.md` | — |
-| Prompts | `.github/prompts/<name>.prompt.md` | — |
-| Instructions | `.github/instructions/*.instructions.md` | — |
-| Rules | — | `.claude/rules/*.md` |
+| Type         | Location (GitHub Copilot)                | Location (Claude)                |
+| ------------ | ---------------------------------------- | -------------------------------- |
+| Skills       | `.github/skills/<name>/SKILL.md`         | `.claude/skills/<name>/SKILL.md` |
+| Agents       | `.github/agents/<name>.agent.md`         | —                                |
+| Prompts      | `.github/prompts/<name>.prompt.md`       | —                                |
+| Instructions | `.github/instructions/*.instructions.md` | —                                |
+| Rules        | —                                        | `.claude/rules/*.md`             |
 
 Skills are mirrored in both locations to support both GitHub Copilot and Claude-based tools.
 

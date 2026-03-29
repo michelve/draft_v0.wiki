@@ -4,22 +4,21 @@ Draft v0 is a full-stack TypeScript application. Every technology choice has a r
 
 ## Overview
 
-| Layer | Technology | Why |
-| --- | --- | --- |
-| **Frontend** | React 19, TypeScript | Stable, widely adopted, React 19 removes legacy APIs (`forwardRef`, `React.FC`) |
-| **Routing** | TanStack Router | Type-safe file-based routing without Next.js overhead |
-| **Data fetching** | TanStack Query | Server state management with caching, invalidation, and background refetching |
-| **Styling** | Tailwind CSS v4 | CSS-first config, no `tailwind.config.js`, utility-first, co-located styles |
-| **UI Components** | shadcn/ui | Copy-paste components owned by the project, theme-aware, Radix primitives |
-| **Backend** | Node.js + Express | Minimal and flexible, pairs cleanly with TypeScript |
-| **Database** | Prisma ORM (SQLite) | Type-safe queries, easy migrations, SQLite for zero-config dev |
-| **Build** | Vite 6 | Fast HMR, ESM-first, handles both client and server builds |
-| **Testing** | Vitest + Playwright | Unit tests via Vitest (same API as Jest), e2e via Playwright |
-| **Quality** | Biome + ESLint + Prettier | Biome for fast lint/format, Prettier for Tailwind class sorting |
-| **Forms** | React Hook Form + Zod | Performant forms, Zod schemas shared between client and server |
-| **Client state** | Zustand | Minimal, focused stores for UI-only state (modals, sidebar, theme) |
-| **Design** | Figma MCP + Code Connect | Direct Figma API access for design-to-code, Dev Mode integration |
-| **Security** | Helmet + express-rate-limit | HTTP security headers, API rate limiting out of the box |
+| Layer             | Technology                  | Why                                                                                        |
+| ----------------- | --------------------------- | ------------------------------------------------------------------------------------------ |
+| **Frontend**      | React 19, TypeScript        | Stable, widely adopted, React 19 removes legacy APIs (`forwardRef`, `React.FC`)            |
+| **Routing**       | TanStack Router             | Type-safe file-based routing without Next.js overhead                                      |
+| **Data fetching** | TanStack Query              | Server state management with caching, invalidation, and background refetching              |
+| **Design System** | DSAi + Bootstrap 5.3        | Token-driven design system with Figma sync, multi-format output, Bootstrap utility classes |
+| **Backend**       | Node.js + Express           | Minimal and flexible, pairs cleanly with TypeScript                                        |
+| **Database**      | Prisma ORM (SQLite)         | Type-safe queries, easy migrations, SQLite for zero-config dev                             |
+| **Build**         | Vite 6                      | Fast HMR, ESM-first, handles both client and server builds                                 |
+| **Testing**       | Vitest + Playwright         | Unit tests via Vitest (same API as Jest), e2e via Playwright                               |
+| **Quality**       | Biome + ESLint              | Biome for fast lint/format, ESLint for additional rules                                    |
+| **Forms**         | React Hook Form + Zod       | Performant forms, Zod schemas shared between client and server                             |
+| **Client state**  | Zustand                     | Minimal, focused stores for UI-only state (modals, sidebar, theme)                         |
+| **Design**        | Figma MCP + Code Connect    | Direct Figma API access for design-to-code, Dev Mode integration                           |
+| **Security**      | Helmet + express-rate-limit | HTTP security headers, API rate limiting out of the box                                    |
 
 ## Frontend
 
@@ -48,41 +47,32 @@ All server data flows through TanStack Query. **Never** use `useState` + `useEff
 ```tsx
 // Correct: server data via useQuery
 const { data: users } = useQuery({
-    queryKey: ["users"],
-    queryFn: () => fetch("/api/users").then((r) => r.json()),
+  queryKey: ["users"],
+  queryFn: () => fetch("/api/users").then((r) => r.json()),
 });
 
 // Correct: mutations via useMutation
 const mutation = useMutation({
-    mutationFn: createUser,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["users"] }),
+  mutationFn: createUser,
+  onSuccess: () => queryClient.invalidateQueries({ queryKey: ["users"] }),
 });
 ```
 
-### Tailwind CSS v4
+### DSAi Design System + Bootstrap 5.3
 
-Tailwind v4 moves to a CSS-first configuration — no `tailwind.config.js` file. The theme is defined in `src/client/index.css` using `@theme inline` and oklch color values.
+The project uses the **DSAi design system** for design token management and **Bootstrap 5.3** as the utility/component framework. This replaces the previous Tailwind CSS v4 + shadcn/ui setup (see [ADR 0014](https://github.com/michelve/draft_v0/blob/main/docs/decisions/0014-dsai-bootstrap-migration.md)).
 
-```css
-@theme inline {
-  --color-background: oklch(100% 0 0);
-  --color-foreground: oklch(9% 0 0);
-  --color-primary: oklch(20.5% 0 0);
-  /* ... */
-}
-```
+Key aspects:
 
-See [Figma Tokens](Figma-Tokens) for the full token mapping.
+- **Design tokens** are structured JSON files in `src/collections/` (color, typography, spacing, shadow, border, layout)
+- **Token pipeline** (`pnpm tokens:build`) transforms tokens into CSS variables (`--dsai-*`), SCSS variables, JS/TS constants, and JSON
+- **Bootstrap integration** — `src/scss/dsai-theme-bs.scss` maps DSAi tokens to Bootstrap 5.3 variables
+- **Dark mode** via `[data-dsai-theme="dark"]` attribute and `prefers-color-scheme` media query
+- **Figma sync** — `pnpm figma:sync` pulls design tokens directly from Figma
 
-### shadcn/ui
+Components use Bootstrap utility classes (`btn`, `container`, `d-flex`, `p-4`, etc.) and `--dsai-*` CSS custom properties for design token values.
 
-shadcn/ui components are installed into `src/client/components/ui/` via CLI:
-
-```bash
-npx shadcn@latest add button card dialog
-```
-
-The files become part of the project — you own them. **Never edit them directly.** If you need customization, create a wrapper component in `src/client/components/`.
+See [DSAi Design System](DSAi-Design-System) for the full guide and [Figma Tokens](Figma-Tokens) for the token mapping.
 
 ## Backend
 
@@ -94,12 +84,12 @@ The backend follows a strict 4-layer architecture. Each layer has one responsibi
 Route → Controller → Service → Repository → Prisma (SQLite)
 ```
 
-| Layer | Location | Responsibility |
-| --- | --- | --- |
-| Routes | `src/server/routes/` | Map HTTP method + path to controller |
-| Controllers | `src/server/controllers/` | Parse request, call service, send response |
-| Services | `src/server/services/` | Business logic, throw custom errors |
-| Repositories | `src/server/repositories/` | Prisma queries only, no business logic |
+| Layer        | Location                   | Responsibility                             |
+| ------------ | -------------------------- | ------------------------------------------ |
+| Routes       | `src/server/routes/`       | Map HTTP method + path to controller       |
+| Controllers  | `src/server/controllers/`  | Parse request, call service, send response |
+| Services     | `src/server/services/`     | Business logic, throw custom errors        |
+| Repositories | `src/server/repositories/` | Prisma queries only, no business logic     |
 
 See [Project Structure](Project-Structure) for the full breakdown.
 
@@ -115,14 +105,13 @@ Key rules:
 
 ## Quality & Security
 
-| Tool | Role |
-| --- | --- |
-| **Biome** | Fast lint and format — replaces ESLint + Prettier for most rules |
-| **ESLint** | Additional rules Biome does not cover |
-| **Prettier** | Tailwind CSS class sorting plugin |
-| **TypeScript strict** | `noImplicitAny`, `strictNullChecks`, `noUncheckedIndexedAccess` |
-| **Helmet** | Sets `Content-Security-Policy`, `X-Frame-Options`, and other security headers |
-| **express-rate-limit** | Protects API routes from abuse and brute-force attacks |
-| **Codacy CLI** | Automated code quality analysis after every file edit |
+| Tool                   | Role                                                                          |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| **Biome**              | Fast lint and format — replaces ESLint + Prettier for most rules              |
+| **ESLint**             | Additional rules Biome does not cover                                         |
+| **TypeScript strict**  | `noImplicitAny`, `strictNullChecks`, `noUncheckedIndexedAccess`               |
+| **Helmet**             | Sets `Content-Security-Policy`, `X-Frame-Options`, and other security headers |
+| **express-rate-limit** | Protects API routes from abuse and brute-force attacks                        |
+| **Codacy CLI**         | Automated code quality analysis after every file edit                         |
 
 → [Architecture Decisions](Architecture-Decisions) for the full decision log · [Contributing](Contributing) for quality gates

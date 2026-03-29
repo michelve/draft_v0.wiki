@@ -20,11 +20,11 @@ Prompt files live in `.github/prompts/` and can be referenced directly in Copilo
 
 ### build-page
 
-**Purpose:** Design and build a new page with React 19, TanStack Router, and shadcn/ui.
+**Purpose:** Design and build a new page with React 19, TanStack Router, and Bootstrap components.
 
 **What it does:**
 
-- Invokes `react`, `tailwindcss`, and `shadcn-ui` skills
+- Invokes `react` and `dsai` skills
 - Creates the route file in `src/client/routes/`
 - Adds data fetching hooks if needed
 - Follows all naming conventions and loading state patterns
@@ -41,8 +41,8 @@ Prompt files live in `.github/prompts/` and can be referenced directly in Copilo
 
 1. Uses `figma` skill to fetch design context, tokens, and screenshots via MCP
 2. Uses `figma-implement-design` skill to generate the React component
-3. Maps Figma tokens to Tailwind CSS utility classes
-4. Applies project conventions (named exports, `cn()`, path aliases)
+3. Maps Figma tokens to DSAi design tokens and Bootstrap utility classes
+4. Applies project conventions (named exports, path aliases)
 
 **Usage:** "Use the figma-to-code prompt with this URL: [Figma node URL]"
 
